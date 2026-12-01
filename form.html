@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ mode }} Task{% endblock %}
+{% block content %}
+{% if mode == "404" %}
+  <div class="text-center py-5">
+    <h1 class="display-4">404</h1>
+    <p class="text-muted">The page you are looking for does not exist.</p>
+    <a class="btn btn-primary" href="{{ url_for('index') }}">Back to tasks</a>
+  </div>
+{% else %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-header fw-semibold">{{ mode }} Task</div>
+      <div class="card-body">
+        <!-- POST form: data goes in the request body, not in the URL -->
+        <form method="post" novalidate>
+          <div class="mb-3">
+            <label class="form-label" for="title">Title *</label>
+            <input class="form-control" id="title" name="title" maxlength="80" value="{{ task.title }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="description">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="3">{{ task.description }}</textarea>
+          </div>
+          <div class="row">
+            <div class="col-6 mb-3">
+              <label class="form-label" for="priority">Priority</label>
+              <select class="form-select" id="priority" name="priority">
+                {% for p in priorities %}<option value="{{ p }}" {% if p == task.priority %}selected{% endif %}>{{ p }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="col-6 mb-3">
+              <label class="form-label" for="status">Status</label>
+              <select class="form-select" id="status" name="status">
+                {% for s in statuses %}<option value="{{ s }}" {% if s == task.status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+              </select>
+            </div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="due_date">Due date</label>
+            <input class="form-control" type="date" id="due_date" name="due_date" value="{{ task.due_date }}">
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary" type="submit">Save Task</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
